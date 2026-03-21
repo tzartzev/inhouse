@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>in-house llc - Professional Electrical Engineering & Arc Flash Hazard Analysis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --dark-blue: #0a1628;
+      --circuit-blue: #1a2d4a;
+      --silver-light: #e8eef4;
+      --silver-mid: #c5d0dc;
+      --silver-dark: #8a9aab;
+      /* Win95-style bevels */
+      --win-face: #c0c0c0;
+      --win-shadow: #808080;
+      --win-highlight: #ffffff;
+      --win-black: #000000;
+      /* Main panels: thin sunken rim; title bar: ~2× thicker (matches reference) */
+      --win-bevel-main: 2px;
+      --win-bevel-title: 4px;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0a1628 url('background_upscayl_4x.png') center center / cover no-repeat;
+      background-attachment: fixed;
+      padding: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .main-frame {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .header {
+      background: linear-gradient(180deg, #1e3a5f 0%, #0d2137 50%, #152a45 100%);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border: var(--win-bevel-title) solid;
+      border-color: var(--win-shadow) var(--win-highlight) var(--win-highlight) var(--win-shadow);
+      box-shadow: 0 0 0 1px var(--win-black);
+    }
+
+    .header-title-block {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .logo-text {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #f5d030;
+      text-shadow: 
+        2px 2px 0 #8b6914,
+        3px 3px 0 #6b5010,
+        4px 4px 0 #4a3808;
+      letter-spacing: -0.5px;
+      text-transform: lowercase;
+    }
+
+    .tagline {
+      font-size: 0.75rem;
+      color: #e0e8f0;
+      margin-top: 2px;
+    }
+
+    .lightbulb-glow {
+      filter: drop-shadow(0 0 8px #ffeb3b) drop-shadow(0 0 16px #ffc107);
+    }
+
+    .content-wrapper {
+      display: flex;
+      min-height: 520px;
+      gap: 4px;
+    }
+
+    .sidebar {
+      width: 234px;
+      min-width: 234px;
+      background-color: var(--win-face);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: var(--win-bevel-main) solid;
+      border-color: var(--win-shadow) var(--win-highlight) var(--win-highlight) var(--win-shadow);
+      box-shadow: 0 0 0 1px var(--win-black);
+    }
+
+    .nav-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: #000000;
+      text-align: center;
+      background-color: var(--win-face);
+      border: 2px solid;
+      border-color: var(--win-highlight) var(--win-shadow) var(--win-shadow) var(--win-highlight);
+      box-shadow: 0 0 0 1px var(--win-black);
+      text-decoration: none;
+      position: relative;
+      cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .nav-btn:hover {
+      background-color: #d4d4d4;
+    }
+
+    .nav-btn:active {
+      border-color: var(--win-shadow) var(--win-highlight) var(--win-highlight) var(--win-shadow);
+      box-shadow: 0 0 0 1px var(--win-black);
+    }
+
+    .btn-new-wrapper {
+      position: relative;
+    }
+
+    .starburst-new {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: linear-gradient(135deg, #ef5350 0%, #c62828 50%, #b71c1c 100%);
+      color: white;
+      font-size: 0.55rem;
+      font-weight: 900;
+      padding: 3px 7px;
+      transform: rotate(15deg);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+      z-index: 2;
+      border: 1px solid #8b0000;
+    }
+
+    .visitor-counter {
+      margin-top: auto;
+      padding: 8px;
+      background-color: var(--win-face);
+      border: var(--win-bevel-main) solid;
+      border-color: var(--win-shadow) var(--win-highlight) var(--win-highlight) var(--win-shadow);
+      box-shadow: 0 0 0 1px var(--win-black);
+    }
+
+    .visitor-counter-label {
+      font-size: 0.6rem;
+      color: #404040;
+      margin-bottom: 2px;
+    }
+
+    .visitor-count {
+      font-size: 0.75rem;
+      font-family: 'Courier New', monospace;
+      color: #0d4f6e;
+      font-weight: bold;
+    }
+
+    .main-content {
+      flex: 1;
+      background-color: var(--win-face);
+      padding: 20px;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      color: var(--win-black);
+      border: var(--win-bevel-main) solid;
+      border-color: var(--win-shadow) var(--win-highlight) var(--win-highlight) var(--win-shadow);
+      box-shadow: 0 0 0 1px var(--win-black);
+    }
+
+    .welcome-heading {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #000000;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .welcome-text {
+      font-size: 0.9rem;
+      color: #000000;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-with-icons {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+    }
+
+    .section-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .section-heading {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 4px;
+    }
+
+    .section-body {
+      font-size: 0.85rem;
+      color: #000000;
+    }
+
+    .danger-warning {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #c62828;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .services-heading {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 12px;
+    }
+
+    .services-list {
+      list-style: disc;
+      padding-left: 24px;
+      font-size: 0.85rem;
+      color: #000000;
+      margin: 0;
+    }
+
+    .services-list li {
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      background: linear-gradient(180deg, #152a45 0%, #0d2137 100%);
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: #c0c0c0;
+      border: var(--win-bevel-main) solid;
+      border-color: var(--win-shadow) var(--win-highlight) var(--win-highlight) var(--win-shadow);
+      box-shadow: 0 0 0 1px var(--win-black);
+    }
+
+    @media (max-width: 600px) {
+      .content-wrapper {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        flex: 1;
+        min-width: 120px;
+      }
+
+      .visitor-counter {
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      .header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-frame">
+    <!-- Header -->
+    <header class="header">
+      <!-- Globe SVG -->
+      <svg class="w-12 h-12 flex-shrink-0" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#5a9fd9"/>
+            <stop offset="100%" style="stop-color:#2a6090"/>
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="24" r="22" fill="url(#globeGrad)"/>
+        <path d="M2 24 Q12 8 24 12 Q36 8 46 24 Q36 40 24 44 Q12 40 2 24" fill="#2d7a4a"/>
+        <path d="M2 24 Q12 40 24 44 Q36 40 46 24 Q36 8 24 12 Q12 8 2 24" fill="#1b5e3a"/>
+        <ellipse cx="24" cy="24" rx="22" ry="6" fill="none" stroke="#1a4a2a" stroke-width="1.5"/>
+        <path d="M24 2 L24 46 M2 24 L46 24" stroke="rgba(255,255,255,0.25)" stroke-width="0.5" fill="none"/>
+      </svg>
+
+      <!-- Lightbulb with I-H -->
+      <div class="lightbulb-glow flex-shrink-0">
+        <svg width="56" height="64" viewBox="0 0 56 64" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bulbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#fff59d"/>
+              <stop offset="50%" style="stop-color:#ffeb3b"/>
+              <stop offset="100%" style="stop-color:#f9a825"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <path d="M28 4 C16 4 8 16 8 28 C8 36 12 42 20 46 L20 56 L36 56 L36 46 C44 42 48 36 48 28 C48 16 40 4 28 4 Z" fill="url(#bulbGrad)" filter="url(#glow)"/>
+          <rect x="22" y="52" width="12" height="6" rx="2" fill="#8d6e63"/>
+          <text x="28" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a3a5a" font-family="Arial">I-H</text>
+          <path d="M18 20 L14 16 M38 20 L42 16" stroke="#ffeb3b" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 36 L14 40 M38 36 L42 40" stroke="#ffeb3b" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="header-title-block">
+        <h1 class="logo-text">in-house llc</h1>
+        <p class="tagline">Professional Electrical Engineering & Arc Flash Hazard Analysis</p>
+      </div>
+    </header>
+
+    <div class="content-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <a href="#" class="nav-btn">[HOME]</a>
+        <div class="btn-new-wrapper">
+          <a href="#" class="nav-btn">[SERVICES]</a>
+          <span class="starburst-new">NEW!</span>
+        </div>
+        <a href="#" class="nav-btn">[ENGINEERING]</a>
+        <a href="#" class="nav-btn">[ARC FLASH ANALYSIS ANALYSIS]</a>
+        <a href="#" class="nav-btn">[COMPLIANCE]</a>
+        <a href="#" class="nav-btn">[CONTACT US]</a>
+        <a href="#" class="nav-btn">[ABOUT US]</a>
+
+        <div class="visitor-counter">
+          <div class="visitor-counter-label">Visitor Counter</div>
+          <div class="visitor-count">Visitors 004567, Since 1990</div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <h2 class="welcome-heading">Welcome to in-house llc!</h2>
+        <p class="welcome-text">Specializing in advanced electrical engineering solutions for commercial, industrial, and utility systems.</p>
+
+        <!-- Arc Flash Section -->
+        <div class="section-with-icons">
+          <div class="section-icon">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="14" width="20" height="26" rx="2" fill="#90a4ae" stroke="#546e7a"/>
+              <rect x="14" y="18" width="12" height="6" fill="#455a64"/>
+              <circle cx="18" cy="21" r="1.5" fill="#ff9800"/>
+              <circle cx="26" cy="21" r="1.5" fill="#ff9800"/>
+              <polygon points="24,8 30,14 26,14 28,22 20,18 24,18" fill="#ffeb3b"/>
+              <polygon points="22,10 28,16 24,16 26,24 18,20 22,20" fill="#ff9800" opacity="0.8"/>
+              <path d="M28 26 L34 38 L24 34 L30 26 Z" fill="#ff5722"/>
+              <path d="M20 30 L14 42 L24 38 L18 30 Z" fill="#ffeb3b"/>
+            </svg>
+          </div>
+          <div class="section-text">
+            <div class="section-heading">ARC FLASH HAZARD ANALYSIS</div>
+            <div class="section-body">Is your facility compliant? We perform comprehensive arc flash hazard studies and remediation.</div>
+          </div>
+          <div class="section-icon">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="24" cy="36" rx="9" ry="8" fill="#1565c0"/>
+              <rect x="18" y="20" width="12" height="16" fill="#1565c0"/>
+              <path d="M16 18 L32 18 L30 22 L24 20 L18 22 Z" fill="#2e7d32"/>
+              <ellipse cx="24" cy="14" rx="7" ry="6" fill="#ffb74d"/>
+              <path d="M14 16 L34 16 L32 20 L24 18 L16 20 Z" fill="#81d4fa" stroke="#2e7d32" stroke-width="0.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="danger-warning">**DANGER! ARC FLASH HAZARD PRESENT.**</p>
+
+        <!-- Engineering Services Section -->
+        <div class="section-with-icons">
+          <div class="section-icon">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="24" cy="36" rx="8" ry="8" fill="#ffeb3b"/>
+              <path d="M24 28 L20 36 L24 32 L28 36 Z" fill="#ffeb3b"/>
+              <circle cx="24" cy="18" r="6" fill="#ffeb3b"/>
+              <line x1="24" y1="24" x2="20" y2="30" stroke="#f9a825" stroke-width="2"/>
+              <line x1="24" y1="24" x2="28" y2="30" stroke="#f9a825" stroke-width="2"/>
+              <line x1="24" y1="24" x2="24" y2="32" stroke="#f9a825" stroke-width="2"/>
+              <path d="M18 14 L22 18 M30 14 L26 18" stroke="#f9a825" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="section-text">
+            <div class="services-heading">OUR ENGINEERING SERVICES</div>
+            <ul class="services-list">
+              <li>Arc Flash Studies (IEEE 1584 & NFPA 70E)</li>
+              <li>Short Circuit & Coordination Studies</li>
+              <li>Electrical System Design (New & Retrofits)</li>
+              <li>Power Quality Analysis</li>
+              <li>Load Flow Studies</li>
+              <li>Electrical Safety Training</li>
+            </ul>
+          </div>
+          <div class="section-icon">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 4 L28 20 L44 20 L32 30 L36 44 L24 36 L12 44 L16 30 L4 20 L20 20 Z" fill="#ffeb3b" stroke="#f9a825" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>©2025 in-house llc. All engineering designs and reports are proprietary.</span>
+      <span>Best viewed with Netscape Navigator 4.0 or Internet Explorer 5.0 at 800x600.</span>
+    </footer>
+  </div>
+</body>
+</html>
